@@ -21,60 +21,60 @@ Retrieve performance data for YouTube Video campaigns: views, view rate (VTR), c
 ### Campaign-level video metrics
 
 ```
-POST https://googleads.googleapis.com/v18/customers/{CUSTOMER_ID}/googleAds:searchStream
+POST https://googleads.googleapis.com/v26/customers/{CUSTOMER_ID}/googleAds:searchStream
 Authorization: Bearer {ACCESS_TOKEN}
 Content-Type: application/json
 
 {
-  "query": "SELECT campaign.name, campaign.id, metrics.cost_micros, metrics.impressions, metrics.video_views, metrics.video_view_rate, metrics.average_cpv, metrics.conversions, metrics.cost_per_conversion, metrics.video_quartile_p25_rate, metrics.video_quartile_p50_rate, metrics.video_quartile_p75_rate, metrics.video_quartile_p100_rate, metrics.clicks, metrics.ctr, segments.date FROM campaign WHERE campaign.advertising_channel_type = 'VIDEO' AND segments.date DURING LAST_7_DAYS ORDER BY segments.date DESC"
+  "query": "SELECT campaign.name, campaign.id, metrics.cost_micros, metrics.impressions, metrics.video_trueview_views, metrics.video_trueview_view_rate, metrics.trueview_average_cpv, metrics.conversions, metrics.cost_per_conversion, metrics.video_quartile_p25_rate, metrics.video_quartile_p50_rate, metrics.video_quartile_p75_rate, metrics.video_quartile_p100_rate, metrics.clicks, metrics.ctr, segments.date FROM campaign WHERE campaign.advertising_channel_type = 'VIDEO' AND segments.date DURING LAST_7_DAYS ORDER BY segments.date DESC"
 }
 ```
 
 ### Ad group performance
 
 ```
-POST https://googleads.googleapis.com/v18/customers/{CUSTOMER_ID}/googleAds:searchStream
+POST https://googleads.googleapis.com/v26/customers/{CUSTOMER_ID}/googleAds:searchStream
 Authorization: Bearer {ACCESS_TOKEN}
 Content-Type: application/json
 
 {
-  "query": "SELECT ad_group.name, ad_group.id, metrics.cost_micros, metrics.impressions, metrics.video_views, metrics.video_view_rate, metrics.average_cpv, metrics.conversions, metrics.cost_per_conversion, metrics.video_quartile_p25_rate, metrics.video_quartile_p100_rate FROM ad_group WHERE campaign.advertising_channel_type = 'VIDEO' AND segments.date DURING LAST_30_DAYS ORDER BY metrics.video_views DESC"
+  "query": "SELECT ad_group.name, ad_group.id, metrics.cost_micros, metrics.impressions, metrics.video_trueview_views, metrics.video_trueview_view_rate, metrics.trueview_average_cpv, metrics.conversions, metrics.cost_per_conversion, metrics.video_quartile_p25_rate, metrics.video_quartile_p100_rate FROM ad_group WHERE campaign.advertising_channel_type = 'VIDEO' AND segments.date DURING LAST_30_DAYS ORDER BY metrics.video_trueview_views DESC"
 }
 ```
 
 ### Per-ad creative performance
 
 ```
-POST https://googleads.googleapis.com/v18/customers/{CUSTOMER_ID}/googleAds:searchStream
+POST https://googleads.googleapis.com/v26/customers/{CUSTOMER_ID}/googleAds:searchStream
 Authorization: Bearer {ACCESS_TOKEN}
 Content-Type: application/json
 
 {
-  "query": "SELECT ad_group_ad.ad.id, ad_group_ad.ad.name, ad_group_ad.ad.video_ad.video.asset, metrics.impressions, metrics.video_views, metrics.video_view_rate, metrics.average_cpv, metrics.conversions, metrics.cost_per_conversion, metrics.video_quartile_p25_rate, metrics.video_quartile_p50_rate, metrics.video_quartile_p75_rate, metrics.video_quartile_p100_rate, metrics.clicks, metrics.ctr FROM ad_group_ad WHERE campaign.advertising_channel_type = 'VIDEO' AND segments.date DURING LAST_30_DAYS ORDER BY metrics.video_views DESC"
+  "query": "SELECT ad_group_ad.ad.id, ad_group_ad.ad.name, ad_group_ad.ad.video_ad.video.asset, metrics.impressions, metrics.video_trueview_views, metrics.video_trueview_view_rate, metrics.trueview_average_cpv, metrics.conversions, metrics.cost_per_conversion, metrics.video_quartile_p25_rate, metrics.video_quartile_p50_rate, metrics.video_quartile_p75_rate, metrics.video_quartile_p100_rate, metrics.clicks, metrics.ctr FROM ad_group_ad WHERE campaign.advertising_channel_type = 'VIDEO' AND segments.date DURING LAST_30_DAYS ORDER BY metrics.video_trueview_views DESC"
 }
 ```
 
 ### Audience segment performance
 
 ```
-POST https://googleads.googleapis.com/v18/customers/{CUSTOMER_ID}/googleAds:searchStream
+POST https://googleads.googleapis.com/v26/customers/{CUSTOMER_ID}/googleAds:searchStream
 Authorization: Bearer {ACCESS_TOKEN}
 Content-Type: application/json
 
 {
-  "query": "SELECT ad_group_criterion.display_name, ad_group_criterion.type, metrics.impressions, metrics.video_views, metrics.video_view_rate, metrics.average_cpv, metrics.conversions, metrics.cost_per_conversion FROM ad_group_criterion WHERE campaign.advertising_channel_type = 'VIDEO' AND ad_group_criterion.type IN ('PLACEMENT', 'TOPIC', 'CUSTOM_AUDIENCE', 'USER_INTEREST') AND segments.date DURING LAST_30_DAYS ORDER BY metrics.conversions DESC"
+  "query": "SELECT ad_group_criterion.display_name, ad_group_criterion.type, metrics.impressions, metrics.video_trueview_views, metrics.video_trueview_view_rate, metrics.trueview_average_cpv, metrics.conversions, metrics.cost_per_conversion FROM ad_group_criterion WHERE campaign.advertising_channel_type = 'VIDEO' AND ad_group_criterion.type IN ('PLACEMENT', 'TOPIC', 'CUSTOM_AUDIENCE', 'USER_INTEREST') AND segments.date DURING LAST_30_DAYS ORDER BY metrics.conversions DESC"
 }
 ```
 
 ### Placement-level performance (where your ads ran)
 
 ```
-POST https://googleads.googleapis.com/v18/customers/{CUSTOMER_ID}/googleAds:searchStream
+POST https://googleads.googleapis.com/v26/customers/{CUSTOMER_ID}/googleAds:searchStream
 Authorization: Bearer {ACCESS_TOKEN}
 Content-Type: application/json
 
 {
-  "query": "SELECT detail_placement_view.display_name, detail_placement_view.placement, detail_placement_view.placement_type, metrics.impressions, metrics.video_views, metrics.video_view_rate, metrics.average_cpv, metrics.conversions FROM detail_placement_view WHERE campaign.advertising_channel_type = 'VIDEO' AND segments.date DURING LAST_30_DAYS ORDER BY metrics.impressions DESC LIMIT 100"
+  "query": "SELECT detail_placement_view.display_name, detail_placement_view.placement, detail_placement_view.placement_type, metrics.impressions, metrics.video_trueview_views, metrics.video_trueview_view_rate, metrics.trueview_average_cpv, metrics.conversions FROM detail_placement_view WHERE campaign.advertising_channel_type = 'VIDEO' AND segments.date DURING LAST_30_DAYS ORDER BY metrics.impressions DESC LIMIT 100"
 }
 ```
 
@@ -83,7 +83,7 @@ This reveals which specific YouTube channels and videos your ads appeared on. Es
 ### Conversion breakdown by action type
 
 ```
-POST https://googleads.googleapis.com/v18/customers/{CUSTOMER_ID}/googleAds:searchStream
+POST https://googleads.googleapis.com/v26/customers/{CUSTOMER_ID}/googleAds:searchStream
 Authorization: Bearer {ACCESS_TOKEN}
 Content-Type: application/json
 
@@ -96,9 +96,9 @@ Content-Type: application/json
 
 | Metric | Definition | B2B Benchmark |
 |--------|-----------|---------------|
-| `video_views` | Views (30s watched or full video, or click) | N/A |
-| `video_view_rate` | Views / Impressions | 15-30% for skippable |
-| `average_cpv` | Cost per view | $0.02-0.10 B2B |
+| `video_trueview_views` | Views (30s watched or full video, or click) | N/A |
+| `video_trueview_view_rate` | Views / Impressions | 15-30% for skippable |
+| `trueview_average_cpv` | Cost per view | $0.02-0.10 B2B |
 | `video_quartile_p25_rate` | % who watched 25% | 60-80% |
 | `video_quartile_p50_rate` | % who watched 50% | 40-60% |
 | `video_quartile_p75_rate` | % who watched 75% | 25-45% |

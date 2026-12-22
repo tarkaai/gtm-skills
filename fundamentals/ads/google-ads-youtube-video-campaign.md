@@ -23,7 +23,7 @@ Create and configure a Video campaign in Google Ads to run pre-roll (skippable i
 ### Create a campaign budget
 
 ```
-POST https://googleads.googleapis.com/v18/customers/{CUSTOMER_ID}/campaignBudgets:mutate
+POST https://googleads.googleapis.com/v26/customers/{CUSTOMER_ID}/campaignBudgets:mutate
 Authorization: Bearer {ACCESS_TOKEN}
 Content-Type: application/json
 
@@ -44,7 +44,7 @@ Content-Type: application/json
 ### Create a Video campaign
 
 ```
-POST https://googleads.googleapis.com/v18/customers/{CUSTOMER_ID}/campaigns:mutate
+POST https://googleads.googleapis.com/v26/customers/{CUSTOMER_ID}/campaigns:mutate
 Authorization: Bearer {ACCESS_TOKEN}
 Content-Type: application/json
 
@@ -79,7 +79,7 @@ For problem-aware lead gen, use `VIDEO_ACTION` with `MAXIMIZE_CONVERSIONS` biddi
 ### Set geographic targeting
 
 ```
-POST https://googleads.googleapis.com/v18/customers/{CUSTOMER_ID}/campaignCriteria:mutate
+POST https://googleads.googleapis.com/v26/customers/{CUSTOMER_ID}/campaignCriteria:mutate
 Authorization: Bearer {ACCESS_TOKEN}
 Content-Type: application/json
 
@@ -100,7 +100,7 @@ Common geo constants: US = 2840, UK = 2826, Canada = 2124, Australia = 2036.
 ### Create an ad group
 
 ```
-POST https://googleads.googleapis.com/v18/customers/{CUSTOMER_ID}/adGroups:mutate
+POST https://googleads.googleapis.com/v26/customers/{CUSTOMER_ID}/adGroups:mutate
 Authorization: Bearer {ACCESS_TOKEN}
 Content-Type: application/json
 
@@ -125,7 +125,7 @@ Ad group types for video:
 ### Create a video ad
 
 ```
-POST https://googleads.googleapis.com/v18/customers/{CUSTOMER_ID}/adGroupAds:mutate
+POST https://googleads.googleapis.com/v26/customers/{CUSTOMER_ID}/adGroupAds:mutate
 Authorization: Bearer {ACCESS_TOKEN}
 Content-Type: application/json
 
@@ -157,7 +157,7 @@ Content-Type: application/json
 ### Upload a video asset (link existing YouTube video)
 
 ```
-POST https://googleads.googleapis.com/v18/customers/{CUSTOMER_ID}/assets:mutate
+POST https://googleads.googleapis.com/v26/customers/{CUSTOMER_ID}/assets:mutate
 Authorization: Bearer {ACCESS_TOKEN}
 Content-Type: application/json
 

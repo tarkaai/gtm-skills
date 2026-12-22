@@ -23,7 +23,7 @@ Configure precise audience targeting for YouTube Video campaigns. YouTube suppor
 The highest-precision targeting. Show ads on specific YouTube channels or videos your ICP watches.
 
 ```
-POST https://googleads.googleapis.com/v18/customers/{CUSTOMER_ID}/adGroupCriteria:mutate
+POST https://googleads.googleapis.com/v26/customers/{CUSTOMER_ID}/adGroupCriteria:mutate
 Authorization: Bearer {ACCESS_TOKEN}
 Content-Type: application/json
 
@@ -56,7 +56,7 @@ For individual video placements:
 Show ads on videos categorized under specific topics. Broader than placements but still relevant.
 
 ```
-POST https://googleads.googleapis.com/v18/customers/{CUSTOMER_ID}/adGroupCriteria:mutate
+POST https://googleads.googleapis.com/v26/customers/{CUSTOMER_ID}/adGroupCriteria:mutate
 Authorization: Bearer {ACCESS_TOKEN}
 Content-Type: application/json
 
@@ -75,7 +75,7 @@ Content-Type: application/json
 
 Retrieve available topics:
 ```
-POST https://googleads.googleapis.com/v18/customers/{CUSTOMER_ID}/googleAds:searchStream
+POST https://googleads.googleapis.com/v26/customers/{CUSTOMER_ID}/googleAds:searchStream
 Authorization: Bearer {ACCESS_TOKEN}
 Content-Type: application/json
 
@@ -91,7 +91,7 @@ Relevant B2B topics: Computers & Electronics > Software, Business & Industrial >
 Target people based on their recent Google search terms. This is extremely powerful for B2B — target users who recently searched for terms related to your problem space.
 
 ```
-POST https://googleads.googleapis.com/v18/customers/{CUSTOMER_ID}/customAudiences:mutate
+POST https://googleads.googleapis.com/v26/customers/{CUSTOMER_ID}/customAudiences:mutate
 Authorization: Bearer {ACCESS_TOKEN}
 Content-Type: application/json
 
@@ -114,7 +114,7 @@ Content-Type: application/json
 
 Then attach the custom audience to an ad group:
 ```
-POST https://googleads.googleapis.com/v18/customers/{CUSTOMER_ID}/adGroupCriteria:mutate
+POST https://googleads.googleapis.com/v26/customers/{CUSTOMER_ID}/adGroupCriteria:mutate
 Authorization: Bearer {ACCESS_TOKEN}
 Content-Type: application/json
 
@@ -134,7 +134,7 @@ Content-Type: application/json
 Google's pre-built audiences based on browsing behavior.
 
 ```
-POST https://googleads.googleapis.com/v18/customers/{CUSTOMER_ID}/googleAds:searchStream
+POST https://googleads.googleapis.com/v26/customers/{CUSTOMER_ID}/googleAds:searchStream
 Authorization: Bearer {ACCESS_TOKEN}
 Content-Type: application/json
 
@@ -145,7 +145,7 @@ Content-Type: application/json
 
 Attach to ad group:
 ```
-POST https://googleads.googleapis.com/v18/customers/{CUSTOMER_ID}/adGroupCriteria:mutate
+POST https://googleads.googleapis.com/v26/customers/{CUSTOMER_ID}/adGroupCriteria:mutate
 Authorization: Bearer {ACCESS_TOKEN}
 Content-Type: application/json
 
@@ -170,7 +170,7 @@ Relevant in-market audiences: Business Services, Software/Business Software, Mar
 Add demographic filters on top of any targeting method:
 
 ```
-POST https://googleads.googleapis.com/v18/customers/{CUSTOMER_ID}/adGroupCriteria:mutate
+POST https://googleads.googleapis.com/v26/customers/{CUSTOMER_ID}/adGroupCriteria:mutate
 Authorization: Bearer {ACCESS_TOKEN}
 Content-Type: application/json
 
@@ -201,7 +201,7 @@ For B2B, exclude AGE_RANGE_18_24 (unlikely decision-makers) and PARENTAL_STATUS_
 Exclude irrelevant placements, topics, or audiences:
 
 ```
-POST https://googleads.googleapis.com/v18/customers/{CUSTOMER_ID}/adGroupCriteria:mutate
+POST https://googleads.googleapis.com/v26/customers/{CUSTOMER_ID}/adGroupCriteria:mutate
 Authorization: Bearer {ACCESS_TOKEN}
 Content-Type: application/json
 

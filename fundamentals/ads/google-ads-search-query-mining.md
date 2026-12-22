@@ -23,7 +23,7 @@ difficulty: Config
      metrics.clicks,
      metrics.conversions,
      metrics.cost_micros,
-     metrics.click_through_rate,
+     metrics.ctr,
      metrics.conversions_from_interactions_rate,
      segments.keyword.info.text,
      segments.keyword.info.match_type
