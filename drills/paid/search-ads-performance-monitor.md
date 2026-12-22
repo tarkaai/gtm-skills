@@ -47,7 +47,7 @@ Create an n8n workflow using `n8n-scheduling` that runs daily at 9am:
 - Query the Google Ads API for the last 7 days, segmented by day:
   ```
   SELECT campaign.name, ad_group.name, metrics.impressions, metrics.clicks,
-         metrics.conversions, metrics.cost_micros, metrics.click_through_rate,
+         metrics.conversions, metrics.cost_micros, metrics.ctr,
          metrics.average_cpc, metrics.search_impression_share
   FROM campaign
   WHERE segments.date DURING LAST_7_DAYS

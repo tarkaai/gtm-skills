@@ -22,7 +22,7 @@ Upload video assets, create video ads with companion banners, and manage creativ
 ### Link a YouTube video as an asset
 
 ```
-POST https://googleads.googleapis.com/v18/customers/{CUSTOMER_ID}/assets:mutate
+POST https://googleads.googleapis.com/v26/customers/{CUSTOMER_ID}/assets:mutate
 Authorization: Bearer {ACCESS_TOKEN}
 Content-Type: application/json
 
@@ -41,7 +41,7 @@ Content-Type: application/json
 ### Upload a companion banner image
 
 ```
-POST https://googleads.googleapis.com/v18/customers/{CUSTOMER_ID}/assets:mutate
+POST https://googleads.googleapis.com/v26/customers/{CUSTOMER_ID}/assets:mutate
 Authorization: Bearer {ACCESS_TOKEN}
 Content-Type: application/json
 
@@ -66,7 +66,7 @@ Content-Type: application/json
 ### Create a skippable in-stream ad (pre-roll)
 
 ```
-POST https://googleads.googleapis.com/v18/customers/{CUSTOMER_ID}/adGroupAds:mutate
+POST https://googleads.googleapis.com/v26/customers/{CUSTOMER_ID}/adGroupAds:mutate
 Authorization: Bearer {ACCESS_TOKEN}
 Content-Type: application/json
 
@@ -99,7 +99,7 @@ Content-Type: application/json
 ### Create a bumper ad (6 seconds, non-skippable)
 
 ```
-POST https://googleads.googleapis.com/v18/customers/{CUSTOMER_ID}/adGroupAds:mutate
+POST https://googleads.googleapis.com/v26/customers/{CUSTOMER_ID}/adGroupAds:mutate
 Authorization: Bearer {ACCESS_TOKEN}
 Content-Type: application/json
 
@@ -127,7 +127,7 @@ Bumper ads MUST be 6 seconds or shorter. Use for retargeting or brand reinforcem
 ### Create a non-skippable in-stream ad (15 seconds)
 
 ```
-POST https://googleads.googleapis.com/v18/customers/{CUSTOMER_ID}/adGroupAds:mutate
+POST https://googleads.googleapis.com/v26/customers/{CUSTOMER_ID}/adGroupAds:mutate
 Authorization: Bearer {ACCESS_TOKEN}
 Content-Type: application/json
 
